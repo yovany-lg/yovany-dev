@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 
 /**
- * Progressive scroll-reveal. Content is fully present in the DOM/SSR; this
- * only toggles a `.is-visible` class once the element scrolls into view.
- * Reduced-motion users get the content immediately (handled in CSS).
+ * Progressive scroll-reveal. Content is fully present in the SSR HTML; this
+ * only toggles `.is-visible` once the element scrolls into view. Content is
+ * never left hidden: without JS nothing is hidden (the `js` class gates it),
+ * a CSS failsafe reveals it after a few seconds, and a missing
+ * IntersectionObserver reveals it immediately. Reduced motion: see CSS.
  */
 export function Reveal({
   children,
@@ -24,6 +26,10 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

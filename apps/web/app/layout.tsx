@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Caveat } from "next/font/google";
+import { Hanken_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SITE, SOCIAL } from "../lib/site";
@@ -9,14 +9,7 @@ const hanken = Hanken_Grotesk({
   subsets: ["latin"],
   variable: "--font-display-fam",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-hand-fam",
-  display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const geistSans = localFont({
@@ -37,20 +30,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: SITE.title,
-    template: "%s — Yovany Luis",
+    template: "%s · Yovany Luis",
   },
   description: SITE.description,
   applicationName: "yovany.dev",
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   keywords: [
+    "senior software engineer",
     "AI engineer",
-    "production AI",
-    "RAG",
-    "AI consultant",
-    "fractional engineer",
-    "LLM features",
-    "SaaS",
+    "AI agents",
+    "LangGraph",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "AWS",
     "Yovany Luis",
   ],
   alternates: { canonical: "/" },
@@ -67,7 +62,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE.title,
     description: SITE.description,
-    creator: "@yovanylg",
   },
   robots: {
     index: true,
@@ -78,43 +72,32 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE.url}/#person`,
-      name: SITE.name,
-      jobTitle: "Senior Software Engineer & Independent AI Consultant",
-      url: SITE.url,
-      email: `mailto:${SITE.email}`,
-      address: {
-        "@type": "PostalAddress",
-        addressRegion: "Jalisco",
-        addressCountry: "MX",
-      },
-      sameAs: [SOCIAL.linkedin, SOCIAL.github, SOCIAL.x],
-      knowsAbout: [
-        "Production AI systems",
-        "Retrieval-Augmented Generation",
-        "LLM evaluation and observability",
-        "Web performance",
-        "Full-stack engineering",
-      ],
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE.url}/#service`,
-      name: "Yovany Luis — AI Product Engineering",
-      description: SITE.description,
-      url: SITE.url,
-      provider: { "@id": `${SITE.url}/#person` },
-      areaServed: "Worldwide",
-      serviceType: [
-        "AI feature development",
-        "AI architecture review",
-        "Fractional senior engineering",
-      ],
-    },
+  "@type": "Person",
+  "@id": `${SITE.url}/#person`,
+  name: SITE.name,
+  jobTitle: "Senior Software Engineer",
+  url: SITE.url,
+  address: {
+    "@type": "PostalAddress",
+    addressRegion: "Jalisco",
+    addressCountry: "MX",
+  },
+  worksFor: { "@type": "Organization", name: "Varicent" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Universidad Tecnológica de la Mixteca",
+  },
+  knowsAbout: [
+    "AI agents",
+    "LangGraph",
+    "Retrieval-Augmented Generation",
+    "LLM evaluation",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "AWS",
   ],
+  sameAs: [SOCIAL.linkedin, SOCIAL.github],
 };
 
 export default function RootLayout({
@@ -124,7 +107,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${hanken.variable} ${caveat.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={`${hanken.variable} ${geistSans.variable} ${geistMono.variable}`}
     >
       <body>
         {/* Set `js` class before paint so scroll-reveals only hide when JS runs. */}

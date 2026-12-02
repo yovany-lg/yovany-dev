@@ -1,84 +1,81 @@
 /**
  * All site copy + structured content in one place.
- * Copy is production-ready per the build spec; research-driven additions
- * (FAQ, risk-reversal, urgency, guarantee) are folded in.
- *
- * `pending: true` marks a value awaiting confirmation from Yovany — the UI
- * hides anything still bracketed so no placeholder leaks to production.
+ * Page components are presentational and read from these exports.
+ * No invented numbers: every figure here comes from work Yovany did.
  */
 
 export const hero = {
-  kicker: "Production AI — not prototypes",
-  headline: "Ship AI features your users actually trust.",
+  kicker: "Senior software engineer · AI agents",
+  headlineLead: "I build AI agents that",
+  headlineAccent: "hold up in production.",
   subhead:
-    "I'm Yovany — a senior engineer who's put production AI into an enterprise platform serving premium clients. I help SaaS teams turn AI prototypes into reliable, shipped product.",
-  microProof: "8+ years · Immunefi · Thrive Market · Remote from México",
-  riskReversal: "Free, 20 minutes, no sales pitch — just a straight read on your AI.",
+    "I'm Yovany. I've spent ten years building web platforms in TypeScript. Today I build production AI agents with LangGraph and deepagents on AWS at Varicent. Before that: four years on the enterprise platform at Immunefi, and frontend lead at Thrive Market.",
+  microProof: "10 years · TypeScript · React · Node.js · LangGraph · AWS · Remote from México",
+  primaryCta: "See the work",
+  secondaryCta: "Email me",
+  portraitCaption: "Senior software engineer · Remote, México",
 } as const;
 
-export const positioning =
-  "I help SaaS and funded startups ship production-grade AI features and automations — not demos that break in production.";
-
-export const trustedBy: { name: string; logo?: string }[] = [
-  { name: "Immunefi" },
-  { name: "Thrive Market" },
-  { name: "Luxoft" },
-  { name: "BridgeDoc" },
-  { name: "Encargogo" },
-];
-
-export const problem = {
-  heading: "Your AI demo impressed everyone. Then it met real data.",
-  body: "Most AI features look great in a demo and fall apart in production — hallucinated answers, brittle pipelines, no observability, and edge cases nobody planned for. Shipping AI that's actually reliable takes senior engineering judgment, not just a clever prompt.",
-  symptoms: [
-    "A prototype that works on 10 documents but not 10,000.",
-    "No visibility into why the model gives the answers it does.",
-    'Features stuck at "almost production-ready" for months.',
-  ],
+export const statusBar = {
+  location: "Guadalajara, MX",
+  zone: "UTC−6, overlaps US hours",
+  now: "Now: AI agents at Varicent",
 } as const;
 
-/** Hard numbers only — no invented metrics. Kept tight so the proof reads
- *  as outcomes, not an employment history. The AI-agent work (new focus)
- *  is carried by the highlight panel + case studies below. */
-export const metrics: { value: string; context: string }[] = [
-  { value: "99.5%", context: "accuracy on an AI-driven migration of 400 programs" },
-  { value: "−35%", context: "support response time via an AI support system" },
-  { value: "50%", context: "reduction in Time-to-Interactive & Total Blocking Time" },
-  { value: "+40%", context: "Core Web Vitals improvement, lifting conversion" },
+export const nav: { href: string; label: string }[] = [
+  { href: "#work", label: "Work" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
 ];
 
-/** New-work highlight that fills the proof grid and shifts focus to the
- *  AI agents currently being built. */
-export const aiAgentsHighlight = {
-  kicker: "AI agents · what I build now",
-  text: "Production AI agents end-to-end: a document-intelligence RAG agent at BridgeDoc, AI-assisted data agents at Encargogo, and WhatsApp AI agents now in build at Citania.",
-  linkLabel: "citania.mx",
-  href: "https://citania.mx",
+export const workedAt = {
+  label: "Where I've worked",
+  companies: ["Varicent", "Immunefi", "Thrive Market", "Luxoft", "Softtek"],
 } as const;
 
-export const services: {
-  name: string;
-  outcome: string;
-  body: string;
-  badge?: string;
-}[] = [
+export const proof = {
+  kicker: "Numbers",
+  heading: "What changed because of the work.",
+  lead: "Each one comes from a system I built or owned in production.",
+} as const;
+
+export const metrics: { value: string; context: string; source: string }[] = [
   {
-    name: "AI Feature Sprint",
-    outcome: "From prototype to production in ~4 weeks.",
-    body: "I build and own the feature end-to-end — RAG pipelines, agents, and AI workflows with evals, guardrails, and observability so they hold up with real users and real data.",
+    value: "99.5%",
+    context: "accuracy on an LLM-driven migration of 400 bug bounty programs",
+    source: "Immunefi · 2022–2026",
   },
   {
-    name: "Fractional Senior Engineer",
-    outcome: "End-to-end ownership for early-stage teams.",
-    body: "Embedded senior/lead engineering: database, frontend, backend, and deployment — shipping features, not tickets.",
+    value: "−35%",
+    context: "support response time after shipping an AI support system",
+    source: "Immunefi · 2022–2026",
   },
   {
-    name: "AI Architecture Review",
-    outcome: "A clear, prioritized path to production-grade.",
-    body: "I get into your codebase and AI pipeline, then deliver a written diagnostic: where reliability, cost, and failure modes will bite, and a prioritized, concrete plan to fix them — so you know exactly what to do next.",
-    badge: "Fixed scope · written deliverable",
+    value: "1M+",
+    context:
+      "events a month through the analytics platform I designed, behind +10% conversion and −15% CAC",
+    source: "Immunefi · 2022–2026",
+  },
+  {
+    value: "−50%",
+    context: "Time to Interactive and Total Blocking Time on the storefront",
+    source: "Thrive Market · 2021–2022",
   },
 ];
+
+export const nowPanel = {
+  kicker: "Now",
+  text: "Production AI agents in TypeScript with LangGraph and deepagents on AWS: Step Functions, Lambda, ECS Fargate, DynamoDB.",
+  source: "Varicent · since Aug 2026",
+} as const;
+
+export const work = {
+  kicker: "Selected work",
+  heading: "Systems I designed and built end to end.",
+  caseStudyLabel: "Read the case study",
+  liveLabel: "Live product",
+} as const;
 
 export const caseStudies: {
   slug: string;
@@ -89,123 +86,175 @@ export const caseStudies: {
   result: string;
   featured?: boolean;
   status?: string;
+  /** External live product. */
   url?: string;
+  /** Internal case-study page (/work/[slug]); rendered only when set. */
+  href?: string;
   stats?: { value: string; label: string }[];
 }[] = [
   {
     slug: "sendero-home",
     client: "Sendero Home",
-    tagline: "IoT access control & surveillance for condominiums",
+    tagline: "IoT access control and live video for condominiums",
     featured: true,
-    status: "Live in production",
+    status: "Live in production · built solo",
     url: "https://www.senderohome.pro",
+    href: "/work/sendero-home",
     stats: [
-      { value: "3", label: "condominiums live" },
-      { value: "200+", label: "active residents" },
-      { value: "6", label: "cameras streaming" },
+      { value: "2", label: "communities live" },
+      { value: "5", label: "runtimes, firmware to app" },
+      { value: "1", label: "engineer" },
     ],
     problem:
-      "Condominiums run security and operations on spreadsheets, WhatsApp, and legacy desktop software — no resident app, no real hardware integration, and clunky access control nobody trusts.",
+      "Condominiums run security and operations on spreadsheets, WhatsApp and legacy desktop software: no resident app, no real hardware integration, and access control nobody trusts.",
     action:
-      "Designed and own the platform end-to-end: a multi-tenant Next.js + Hono dashboard and API (PostgreSQL/Prisma, Supabase auth), an Expo/React Native resident app, and the hardware layer — ESP32/ESPHome gate controllers driven in real time through AWS IoT Core (MQTT + device shadows) with per-device mutual-TLS provisioning. Live entrance video streams from on-site cameras via go2rtc (RTSP→HLS) over Cloudflare Tunnel, secured with HMAC-signed URLs validated by a Cloudflare Worker and played natively in the app.",
+      "I designed and built the platform end to end: a multi-tenant Next.js + Hono dashboard and API (PostgreSQL/Prisma), an Expo/React Native resident app, and the hardware layer: ESP32 gate controllers running firmware I wrote in C (ESP-IDF), driven in real time through AWS IoT Core (MQTT + device shadows) with per-device mutual TLS. Live entrance video streams from on-site cameras via go2rtc (RTSP to HLS) over Cloudflare Tunnel, secured with HMAC-signed URLs validated by a Cloudflare Worker and played natively in the app.",
     result:
-      "In production across 3 condominiums with 200+ residents opening gates from their phones daily, area-based access permissions, and live camera check-ins at the entrance.",
+      "In production in two gated communities, with a third of nearly 100 homes in negotiation. Residents open gates from their phones and check the entrance cameras. The app is in the App Store and Google Play.",
   },
   {
     slug: "citania",
     client: "Citania",
-    tagline: "AI agents for WhatsApp",
+    tagline: "A WhatsApp AI agent platform with a shared inbox and human handoff",
     featured: true,
-    status: "Building now",
+    status: "In production · built solo",
     url: "https://citania.mx",
+    href: "/work/citania",
     problem:
-      "Businesses live in WhatsApp, but their support, sales, and follow-up are still manual — slow replies, leads going cold, and no way to scale conversations.",
+      "Clinics get most of their patient messages on WhatsApp and answer them by hand, late, or not at all.",
     action:
-      "Building Citania: conversational AI agents that work natively inside WhatsApp. They hold real conversations, answer from a business's own knowledge, qualify and route leads, and trigger backend workflows — with guardrails and human-handoff so they stay reliable on real customer traffic.",
+      "I designed and built the platform alone: a Hono API that receives WhatsApp messages, an agent that answers from each clinic's own services and context and books appointments, a clear handoff to the front desk when it isn't sure, and a Next.js + tRPC inbox where staff pick the conversation up. The agent ships with an eval suite of real conversation scenarios, and usage is metered per conversation.",
     result:
-      "A WhatsApp-native AI agent platform that turns the channel customers already use into an automated, always-on front line.",
+      "A working product I run end to end: API, agent, dashboard, deploys and backups.",
   },
   {
     slug: "bridgedoc",
     client: "BridgeDoc",
-    tagline: "A document-intelligence AI agent for US construction firms",
+    tagline: "A RAG agent over project documents for US construction firms",
     problem:
-      "Teams buried in hundreds of project documents, with no fast way to find answers.",
+      "Construction teams had hundreds of project documents and no fast way to find an answer in them.",
     action:
-      "Owned the platform end-to-end (DB, frontend, deploy to Vercel + a custom VPS pipeline) and built a Retrieval-Augmented Generation (RAG) agent: a conversational assistant that retrieves across hundreds of documents and answers with grounded, cited responses — plus the chunking, embedding, and retrieval tuning that keep those answers accurate at scale.",
+      "As the sole engineer I built a RAG agent that retrieves across hundreds of documents and answers with grounded, cited responses, on Next.js, tRPC, the Claude Agent SDK, pgvector, Prisma, PostgreSQL and Inngest.",
     result:
-      "Users ask questions in plain language and get instant, source-grounded answers instead of manually searching hundreds of documents.",
+      "People ask in plain language and get an answer with its sources, instead of searching the documents by hand.",
   },
   {
     slug: "encargogo",
     client: "Encargogo",
-    tagline: "AI-assisted data agents + e-commerce stabilization",
+    tagline: "Stabilizing an e-commerce platform and automating its product data",
     problem:
-      "An e-commerce platform with reliability and search-performance issues, limited visibility into user behavior, and no scalable way to keep product data fresh.",
+      "An e-commerce platform with production errors, slow search and product data that had to be kept current by hand.",
     action:
-      "Owned development and stabilization; introduced observability and analytics; optimized Meilisearch and re-tuned the MongoDB schema/indexing; and built AI-assisted scraping agents that aggregate and normalize product data across Amazon, eBay, and Shopify.",
+      "I stabilized the platform, tuned Meilisearch and the MongoDB indexing behind search, and built AI-assisted scraping agents that keep product data current.",
     result:
-      "A more reliable platform with faster search, optimized conversion flows, and product data kept current by automated agents instead of manual entry.",
+      "Production error rate down 20%, search latency down 50%, conversion up 10%.",
   },
 ];
 
-/** Strongly recommended once available; the block hides itself while empty. */
+export const experienceSection = {
+  kicker: "Experience",
+  heading: "Ten years, mostly on products that had to stay up.",
+  education:
+    "MSc Computer Science · BSc Electronics Engineering, Universidad Tecnológica de la Mixteca",
+} as const;
+
+export const experience: {
+  role: string;
+  company: string;
+  dates: string;
+  impact: string;
+}[] = [
+  {
+    role: "Senior AI Engineer (contract)",
+    company: "Varicent",
+    dates: "Aug 2026 – now",
+    impact:
+      "Production AI agents in TypeScript with LangGraph and deepagents, orchestrated on Step Functions and Lambda and run on ECS Fargate with DynamoDB.",
+  },
+  {
+    role: "Independent engineer",
+    company: "BridgeDoc, Encargogo",
+    dates: "Jan 2026 – Jul 2026",
+    impact:
+      "Sole engineer on a cited RAG agent for BridgeDoc; at Encargogo, errors down 20%, search latency down 50% and conversion up 10%.",
+  },
+  {
+    role: "Senior Full-Stack Software Engineer",
+    company: "Immunefi",
+    dates: "Apr 2022 – Jan 2026",
+    impact:
+      "Owned the architecture of the multi-tenant enterprise platform, more than eight services; cut enterprise onboarding time 40% and shipped AI systems including a 400-program migration at 99.5% accuracy.",
+  },
+  {
+    role: "Lead Software Engineer",
+    company: "Thrive Market",
+    dates: "Apr 2021 – May 2022",
+    impact:
+      "Halved Time to Interactive and Total Blocking Time and lifted Core Web Vitals 40% with a hybrid CSR/SSR architecture.",
+  },
+  {
+    role: "Senior Software Engineer",
+    company: "Luxoft (Intermountain Healthcare)",
+    dates: "Apr 2020 – Apr 2021",
+    impact: "Event-driven NestJS microservices on Azure for a healthcare system.",
+  },
+  {
+    role: "Senior Software Engineer",
+    company: "Softtek",
+    dates: "Sep 2018 – Apr 2020",
+    impact: "Led a team of 4 and took test coverage from 30% to over 90%.",
+  },
+];
+
+/** The block hides itself while empty. */
 export const testimonials: {
   quote: string;
   name: string;
   title: string;
-  pending?: boolean;
-}[] = [];
-
-export const about = {
-  paragraphs: [
-    "I'm Yovany Luis, a senior software engineer based in Jalisco, México, with 8+ years building and owning mission-critical platforms — from Web3 security infrastructure at Immunefi to high-traffic e-commerce at Thrive Market. I work independently with SaaS and startup teams who need someone who can own delivery end-to-end and ship AI that survives contact with production.",
-    "As a father of two, I value efficiency and quality in equal measure — every solution I build is meant to be scalable, reliable, and maintainable long after I'm gone.",
-  ],
-} as const;
-
-/** Objection-busting FAQ — research add (Jonathan Stark structure). */
-export const faqs: { q: string; a: string }[] = [
+}[] = [
   {
-    q: "How is this different from hiring an AI freelancer off a marketplace?",
-    a: "Most “AI freelancers” are prompt jockeys — they wire up a demo and disappear. I'm a senior engineer who has shipped production AI inside an enterprise platform and owns full delivery: database, backend, frontend, and deploy. You get evals, guardrails, and observability, not a clever prompt that breaks on real data.",
+    quote:
+      "I appreciated a lot Yovany's ability to be consistently productive; he usually exceeded expectations in all his projects. I knew that any project he was involved in was in good hands. I would certainly work with him again and would love to have him in any team in the future.",
+    name: "Guillermo Siliceo Trueba",
+    title: "Managed Yovany directly at Immunefi",
   },
   {
-    q: "What does the free fit call actually cover?",
-    a: "20 minutes to understand your AI feature, where it's stuck, and whether I'm the right person to help. You'll leave with a straight read on your biggest reliability risk — whether or not we work together. No slides, no pressure.",
+    quote:
+      "Yovany not only added the first Playwright tests for our analytics events, he also made it easy for everyone else to do so. I can confidently recommend him for full-stack engineering roles that require strong architectural leadership or deep technical expertise.",
+    name: "Steven Boutcher",
+    title: "Senior QA Engineer, worked with Yovany at Immunefi",
   },
   {
-    q: "Do you only do AI work?",
-    a: "AI is the focus, but I own delivery end-to-end. If shipping your AI feature means fixing the data layer, the pipeline, the frontend, or the deploy, that's included — I ship features, not tickets.",
-  },
-  {
-    q: "What size teams do you work with?",
-    a: "SaaS companies and funded startups — typically seed to Series B — that need production-grade AI shipped reliably without hiring a full in-house AI team. US-first, LATAM-friendly, fully remote from México.",
-  },
-  {
-    q: "How do you price engagements?",
-    a: "Fixed scope, not hourly. The Architecture Review is a flat fee with a money-back guarantee; sprints and fractional work are scoped on the fit call so you know exactly what you're paying for and what you'll get.",
+    quote:
+      "Whenever we faced complex challenges, Yovany was quick to break them down and find smart, practical solutions. He's talented, dependable, and great to collaborate with. I'd work with him again in a heartbeat.",
+    name: "William Good",
+    title: "Product Designer, same team at Immunefi",
   },
 ];
 
-export const finalCta = {
-  heading: "Let's make your AI features production-ready.",
-  subhead:
-    "I take a small number of new clients each month so every engagement gets senior attention. If your AI needs to be reliable, let's talk.",
-  urgency: "Currently booking · limited engagements per month",
-  leadMagnetIntro: "Not ready to talk? Grab the free guide:",
-  leadMagnetTitle: "5 Reasons AI Features Fail in Production (and how to fix them)",
-  privacy: "No spam. Unsubscribe anytime.",
+export const testimonials_source = "From recommendations on LinkedIn, December 2025.";
+
+export const about = {
+  kicker: "About",
+  heading: "Senior engineering, end to end.",
+  paragraphs: [
+    "I'm a software engineer based in Jalisco, México. I've worked remotely with US teams since 2020, on US hours, in English. Most of my career has been full-stack product work in TypeScript; for the last few years the work has been AI systems that real users depend on: RAG, agents, and the evals, guardrails and cost controls around them.",
+    "I like owning a product from the data model to the deploy, and I've done it alone several times: Sendero Home and Citania are products I designed, built and run myself. I'm a father of two, which is most of the reason I care about systems that don't page anyone at 3am.",
+  ],
+  openTo: "Open to conversations about senior and staff engineering roles on teams building AI products.",
 } as const;
 
-export const callPage = {
-  heading: "Book a free 20-minute fit call",
-  intro:
-    "A short, no-pressure conversation to see whether I'm the right person to get your AI feature production-ready.",
-  expect: [
-    "You walk me through your AI feature and where it's stuck.",
-    "I give you a straight read on your biggest reliability risk — on the call, free.",
-    "If it's a fit, we scope next steps. If it's not, I'll point you in the right direction.",
-  ],
-  promise: "No slides. No sales pitch. Just senior engineering judgment.",
+export const contact = {
+  kicker: "Contact",
+  heading: "Want to talk?",
+  subhead:
+    "Email is the fastest way to reach me. If you'd rather talk, pick a time for a 30 minute intro call.",
+  callLabel: "Book an intro call",
+} as const;
+
+export const notFound = {
+  kicker: "404",
+  heading: "This page doesn't exist.",
+  body: "The link may be old, or the address mistyped.",
+  homeLabel: "Back to yovany.dev",
 } as const;

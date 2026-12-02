@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Yovany Luis — ship production-grade AI features";
+export const alt = "Yovany Luis, senior software engineer building AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Dynamically generated share image — light studio look, no static asset.
+// Dynamically generated share image, light studio look, no static asset.
 export default function OgImage() {
   return new ImageResponse(
     (
@@ -34,9 +34,9 @@ export default function OgImage() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ width: 13, height: 13, borderRadius: 99, background: "#f0341a" }} />
-            yovany.dev
+            YOVANY.DEV
           </div>
-          <div>Production AI — not prototypes</div>
+          <div>SENIOR SOFTWARE ENGINEER</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -51,11 +51,11 @@ export default function OgImage() {
               maxWidth: 1000,
             }}
           >
-            <span>Ship AI features your users&nbsp;</span>
-            <span style={{ color: "#f0341a" }}>actually trust.</span>
+            <span>I build AI agents that&nbsp;</span>
+            <span style={{ color: "#f0341a" }}>hold up in production.</span>
           </div>
           <div style={{ marginTop: 34, fontSize: 28, color: "#5f5d57" }}>
-            Senior engineer · production AI · 8+ years · ex-Immunefi &amp; Thrive Market
+            10 years · TypeScript · LangGraph · AWS · ex-Immunefi, Thrive Market
           </div>
         </div>
       </div>

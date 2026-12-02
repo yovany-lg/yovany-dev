@@ -1,22 +1,24 @@
 import Image from "next/image";
 import { Nav } from "./components/Nav";
+import { Footer } from "./components/Footer";
 import { StatusBar } from "./components/StatusBar";
-import { BookCallButton } from "./components/BookCallButton";
 import { Reveal } from "./components/Reveal";
-import { LeadForm } from "./components/LeadForm";
-import { SOCIAL, SITE, PORTRAIT_SRC } from "../lib/site";
+import { TrackedLink } from "./components/TrackedLink";
+import { SOCIAL, SITE, PORTRAIT_SRC, INTRO_CALL_URL } from "../lib/site";
 import {
   hero,
-  trustedBy,
-  problem,
+  workedAt,
+  proof,
   metrics,
-  aiAgentsHighlight,
-  services,
+  nowPanel,
+  work,
   caseStudies,
+  experienceSection,
+  experience,
   testimonials,
+  testimonials_source,
   about,
-  faqs,
-  finalCta,
+  contact,
 } from "../lib/content";
 
 export default function Home() {
@@ -26,15 +28,13 @@ export default function Home() {
       <StatusBar />
       <main id="main">
         <Hero />
-        <TrustedBy />
-        <Problem />
+        <WorkedAt />
         <Proof />
-        <Services />
         <CaseStudies />
+        <Experience />
         <Testimonials />
         <About />
-        <Faq />
-        <FinalCta />
+        <Contact />
       </main>
       <Footer />
     </>
@@ -50,28 +50,27 @@ function Hero() {
           <p className="kicker hero-rise" style={{ animationDelay: "0.05s" }}>
             {hero.kicker}
           </p>
-          <h1 className="hero-rise" style={{ animationDelay: "0.12s" }}>
-            Ship AI features your users{" "}
-            <span className="accent">actually trust.</span>
+          {/* No entrance animation: the h1 is the LCP element. */}
+          <h1>
+            {hero.headlineLead} <span className="accent">{hero.headlineAccent}</span>
           </h1>
-          <p className="hero-sub hero-rise" style={{ animationDelay: "0.22s" }}>
+          <p className="hero-sub hero-rise" style={{ animationDelay: "0.12s" }}>
             {hero.subhead}
           </p>
-          <div className="hero-actions hero-rise" style={{ animationDelay: "0.32s" }}>
-            <BookCallButton location="hero" />
-            <a href="#proof" className="btn btn-ghost">
-              See results <span aria-hidden>↓</span>
+          <div className="hero-actions hero-rise" style={{ animationDelay: "0.2s" }}>
+            <a href="#work" className="btn btn-primary">
+              {hero.primaryCta} <span aria-hidden>↓</span>
             </a>
+            <TrackedLink href={`mailto:${SITE.email}`} target="email" className="btn btn-ghost">
+              {hero.secondaryCta}
+            </TrackedLink>
           </div>
-          <p className="hero-risk hero-rise" style={{ animationDelay: "0.4s" }}>
-            {hero.riskReversal}
-          </p>
-          <p className="hero-proof hero-rise" style={{ animationDelay: "0.5s" }}>
+          <p className="hero-proof hero-rise" style={{ animationDelay: "0.3s" }}>
             {hero.microProof}
           </p>
         </div>
 
-        <div className="hero-rise" style={{ animationDelay: "0.3s" }}>
+        <div className="hero-rise" style={{ animationDelay: "0.2s" }}>
           <Portrait />
         </div>
       </div>
@@ -79,10 +78,6 @@ function Hero() {
   );
 }
 
-/**
- * Hero portrait. Shows a real headshot when `PORTRAIT_SRC` (lib/site.ts) is
- * set; otherwise a designed monogram placeholder so nothing looks unfinished.
- */
 function Portrait() {
   if (PORTRAIT_SRC) {
     return (
@@ -95,7 +90,7 @@ function Portrait() {
           sizes="(max-width: 940px) 90vw, 40vw"
           style={{ objectFit: "cover" }}
         />
-        <span className="portrait-note">AI Product Engineer · Remote, México</span>
+        <span className="portrait-note">{hero.portraitCaption}</span>
       </div>
     );
   }
@@ -104,50 +99,25 @@ function Portrait() {
       <span className="portrait-mono" aria-hidden>
         YL
       </span>
-      <span className="portrait-note">AI Product Engineer · Remote, México</span>
+      <span className="portrait-note">{hero.portraitCaption}</span>
     </div>
   );
 }
 
-/* ------------------------------- Trusted-by ------------------------------ */
-function TrustedBy() {
+/* -------------------------------- Worked at ------------------------------ */
+function WorkedAt() {
   return (
     <section className="section rule-top" style={{ paddingBlock: "clamp(2.5rem,5vw,4rem)" }}>
       <div className="container-x">
         <Reveal>
-          <p className="logos-caption">Trusted with mission-critical platforms</p>
-          <div className="logos">
-            {trustedBy.map((c) => (
-              <span key={c.name} className="logo-word">
-                {c.name}
-              </span>
+          <p className="logos-caption">{workedAt.label}</p>
+          <ul className="logos">
+            {workedAt.companies.map((name) => (
+              <li key={name} className="logo-word">
+                {name}
+              </li>
             ))}
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------------- Problem -------------------------------- */
-function Problem() {
-  return (
-    <section className="section rule-top">
-      <div className="container-x">
-        <Reveal className="section-head">
-          <p className="kicker">The problem</p>
-          <h2>{problem.heading}</h2>
-          <p className="lead">{problem.body}</p>
-        </Reveal>
-        <Reveal>
-          <div className="symptoms">
-            {problem.symptoms.map((s, i) => (
-              <div className="symptom" key={s}>
-                <span className="symptom-num">0{i + 1}</span>
-                <p>{s}</p>
-              </div>
-            ))}
-          </div>
+          </ul>
         </Reveal>
       </div>
     </section>
@@ -160,12 +130,9 @@ function Proof() {
     <section className="section rule-top" id="proof">
       <div className="container-x">
         <Reveal className="section-head">
-          <p className="kicker">Proof</p>
-          <h2>Outcomes, not adjectives.</h2>
-          <p className="lead">
-            Real numbers from production systems I&apos;ve built and owned.{" "}
-            <span className="annotate">measured in prod, not slideware</span>
-          </p>
+          <p className="kicker">{proof.kicker}</p>
+          <h2>{proof.heading}</h2>
+          <p className="lead">{proof.lead}</p>
         </Reveal>
         <Reveal>
           <div className="metrics">
@@ -173,68 +140,14 @@ function Proof() {
               <div className={`metric ${i === 0 ? "metric--accent" : ""}`} key={m.context}>
                 <div className="metric-value">{m.value}</div>
                 <p className="metric-context">{m.context}</p>
+                <p className="metric-source">{m.source}</p>
               </div>
             ))}
             <div className="metric metric-panel">
-              <p className="kicker">{aiAgentsHighlight.kicker}</p>
-              <p className="metric-panel-text">{aiAgentsHighlight.text}</p>
-              <a
-                className="link-u metric-panel-link"
-                href={aiAgentsHighlight.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {aiAgentsHighlight.linkLabel} <span aria-hidden>↗</span>
-              </a>
+              <p className="kicker">{nowPanel.kicker}</p>
+              <p className="metric-panel-text">{nowPanel.text}</p>
+              <p className="metric-source">{nowPanel.source}</p>
             </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* -------------------------------- Services ------------------------------- */
-function Services() {
-  return (
-    <section className="section rule-top" id="services">
-      <div className="container-x">
-        <Reveal className="section-head">
-          <p className="kicker">Services</p>
-          <h2>Three ways to work together.</h2>
-          <p className="lead">
-            Concrete, scoped engagements — no hourly rates, no open-ended retainers.
-          </p>
-        </Reveal>
-        <Reveal>
-          <div className="svc-list">
-            {services.map((s, i) => (
-              <details className="svc-item" key={s.name} open={i === 0}>
-                <summary className="svc-summary">
-                  <span className="svc-num">0{i + 1}</span>
-                  <span>
-                    <span className="svc-title">{s.name}</span>
-                    <span className="svc-outcome">{s.outcome}</span>
-                  </span>
-                  <span className="svc-icon" aria-hidden />
-                </summary>
-                <div className="svc-body">
-                  <span className="spacer" aria-hidden />
-                  <div className="svc-detail">
-                    <p>{s.body}</p>
-                    {s.badge ? <span className="svc-badge">{s.badge}</span> : null}
-                    <div className="svc-cta">
-                      <BookCallButton
-                        label="Book a call"
-                        location={`service:${s.name}`}
-                        variant="ghost"
-                        size="sm"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </details>
-            ))}
           </div>
         </Reveal>
       </div>
@@ -250,15 +163,14 @@ function CaseStudies() {
     <section className="section rule-top" id="work">
       <div className="container-x">
         <Reveal className="section-head">
-          <p className="kicker">Selected work</p>
-          <h2>Production systems, owned end-to-end.</h2>
+          <p className="kicker">{work.kicker}</p>
+          <h2>{work.heading}</h2>
         </Reveal>
 
         {featured.map((c) => {
-          const building = c.status?.toLowerCase().includes("building");
           return (
             <Reveal key={c.slug}>
-              <article className="card case case--featured">
+              <article className={`card case case--featured${c.href ? " case--link" : ""}`}>
                 <div className="case-feat-head">
                   <div>
                     <span className="case-status">
@@ -268,16 +180,7 @@ function CaseStudies() {
                     <h3 className="case-client">{c.client}</h3>
                     <p className="case-tag">{c.tagline}</p>
                   </div>
-                  {c.url ? (
-                    <a
-                      className="link-u case-url"
-                      href={c.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {c.url.replace(/^https?:\/\/(www\.)?/, "")} <span aria-hidden>↗</span>
-                    </a>
-                  ) : null}
+                  <CaseLinks c={c} />
                   {c.stats ? (
                     <dl className="case-stats">
                       {c.stats.map((s) => (
@@ -291,8 +194,8 @@ function CaseStudies() {
                 </div>
                 <div className="case-feat-rows">
                   <CaseRow label="Problem" text={c.problem} />
-                  <CaseRow label={building ? "What I'm building" : "What I built"} text={c.action} />
-                  <CaseRow label={building ? "Outcome" : "Result"} text={c.result} strong />
+                  <CaseRow label="What I built" text={c.action} />
+                  <CaseRow label="Result" text={c.result} strong />
                 </div>
               </article>
             </Reveal>
@@ -308,6 +211,7 @@ function CaseStudies() {
                 <CaseRow label="Problem" text={c.problem} />
                 <CaseRow label="What I did" text={c.action} />
                 <CaseRow label="Result" text={c.result} strong />
+                <CaseLinks c={c} />
               </article>
             </Reveal>
           ))}
@@ -326,6 +230,53 @@ function CaseRow({ label, text, strong = false }: { label: string; text: string;
   );
 }
 
+function CaseLinks({ c }: { c: (typeof caseStudies)[number] }) {
+  if (!c.url && !c.href) return null;
+  return (
+    <p className="case-links">
+      {c.href ? (
+        <TrackedLink className="link-u case-url case-url--primary" href={c.href} target={`case:${c.slug}`}>
+          {work.caseStudyLabel} <span aria-hidden>→</span>
+        </TrackedLink>
+      ) : null}
+      {c.url ? (
+        <TrackedLink className="link-u case-url" href={c.url} target={`product:${c.slug}`}>
+          {work.liveLabel}: {c.url.replace(/^https?:\/\/(www\.)?/, "")} <span aria-hidden>↗</span>
+        </TrackedLink>
+      ) : null}
+    </p>
+  );
+}
+
+/* ------------------------------- Experience ------------------------------ */
+function Experience() {
+  return (
+    <section className="section rule-top" id="experience">
+      <div className="container-x">
+        <Reveal className="section-head">
+          <p className="kicker">{experienceSection.kicker}</p>
+          <h2>{experienceSection.heading}</h2>
+        </Reveal>
+        <Reveal>
+          <ol className="exp">
+            {experience.map((e) => (
+              <li className="exp-row" key={e.company + e.dates}>
+                <div className="exp-head">
+                  <h3 className="exp-company">{e.company}</h3>
+                  <p className="exp-role">{e.role}</p>
+                </div>
+                <p className="exp-impact">{e.impact}</p>
+                <p className="exp-dates">{e.dates}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="exp-edu">{experienceSection.education}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------ Testimonials ----------------------------- */
 /** Renders nothing until real quotes exist — no placeholder leaks. */
 function Testimonials() {
@@ -335,23 +286,22 @@ function Testimonials() {
       <div className="container-x">
         <Reveal className="section-head">
           <p className="kicker">In their words</p>
-          <h2>What clients say.</h2>
+          <h2>What people I worked with say.</h2>
         </Reveal>
         <div className="quotes">
           {testimonials.map((t) => (
             <Reveal key={t.name}>
-              <figure className="card quote">
-                <span className="quote-mark" aria-hidden>
-                  &ldquo;
-                </span>
+              <figure className="quote">
                 <blockquote className="quote-text">{t.quote}</blockquote>
                 <figcaption className="quote-by">
-                  {t.name} · {t.title}
+                  <strong>{t.name}</strong>
+                  <span>{t.title}</span>
                 </figcaption>
               </figure>
             </Reveal>
           ))}
         </div>
+        <p className="quotes-source">{testimonials_source}</p>
       </div>
     </section>
   );
@@ -363,29 +313,26 @@ function About() {
     <section className="section rule-top" id="about">
       <div className="container-x about-grid">
         <Reveal className="section-head">
-          <p className="kicker">About</p>
-          <h2>Senior engineering, end to end.</h2>
+          <p className="kicker">{about.kicker}</p>
+          <h2>{about.heading}</h2>
         </Reveal>
         <Reveal className="about-body">
           {about.paragraphs.map((p) => (
             <p key={p.slice(0, 24)}>{p}</p>
           ))}
+          <p className="about-open">{about.openTo}</p>
           <div className="about-links">
-            <a className="about-link" href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">
+            <TrackedLink className="about-link" href={SOCIAL.linkedin} target="linkedin">
               LinkedIn ↗
-            </a>
-            <a className="about-link" href={SOCIAL.github} target="_blank" rel="noopener noreferrer">
+            </TrackedLink>
+            <TrackedLink className="about-link" href={SOCIAL.github} target="github">
               GitHub ↗
-            </a>
-            <a className="about-link" href={SOCIAL.x} target="_blank" rel="noopener noreferrer">
-              X ↗
-            </a>
-            <a className="about-link" href={SITE.resume} target="_blank" rel="noopener noreferrer">
-              Résumé ↗
-            </a>
-            <a className="about-link" href={`mailto:${SITE.email}`}>
-              Email ↗
-            </a>
+            </TrackedLink>
+            {SITE.resume ? (
+              <TrackedLink className="about-link" href={SITE.resume} target="resume">
+                Résumé ↗
+              </TrackedLink>
+            ) : null}
           </div>
         </Reveal>
       </div>
@@ -393,95 +340,30 @@ function About() {
   );
 }
 
-/* ---------------------------------- FAQ ---------------------------------- */
-function Faq() {
-  return (
-    <section className="section rule-top">
-      <div className="container-x">
-        <Reveal className="section-head">
-          <p className="kicker">Questions</p>
-          <h2>Before you book.</h2>
-        </Reveal>
-        <Reveal>
-          <div className="faq">
-            {faqs.map((f) => (
-              <details className="faq-item" key={f.q}>
-                <summary>
-                  {f.q}
-                  <span className="faq-icon" aria-hidden />
-                </summary>
-                <p className="faq-answer">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------- Final CTA ------------------------------- */
-function FinalCta() {
+/* -------------------------------- Contact -------------------------------- */
+function Contact() {
   return (
     <section className="section rule-top final" id="contact">
-      <div className="container-x final-grid">
-        <Reveal>
-          <p className="kicker">Let&apos;s talk</p>
-          <h2>{finalCta.heading}</h2>
-          <p className="lead" style={{ color: "var(--color-ink-muted)", marginTop: "1.2rem" }}>
-            {finalCta.subhead}
-          </p>
-          <div style={{ marginTop: "2rem" }}>
-            <BookCallButton location="final" />
-          </div>
-          <p className="urgency">
-            <span className="urgency-dot" aria-hidden />
-            {finalCta.urgency}
-          </p>
-        </Reveal>
-
-        <Reveal delay={100}>
-          <div className="card lead-card">
-            <div className="lead-card-grad gradient-soft" aria-hidden />
-            <div className="lead-card-inner">
-              <p className="lead-intro">{finalCta.leadMagnetIntro}</p>
-              <p className="lead-magnet-title">{finalCta.leadMagnetTitle}</p>
-              <LeadForm />
-            </div>
+      <div className="container-x">
+        <Reveal className="section-head">
+          <p className="kicker">{contact.kicker}</p>
+          <h2>{contact.heading}</h2>
+          <p className="lead">{contact.subhead}</p>
+          <div className="hero-actions">
+            <TrackedLink href={`mailto:${SITE.email}`} target="email" className="btn btn-primary">
+              {SITE.email}
+            </TrackedLink>
+            <TrackedLink href={INTRO_CALL_URL} target="intro_call" className="btn btn-ghost">
+              {contact.callLabel} <span aria-hidden>↗</span>
+            </TrackedLink>
+            {SITE.resume ? (
+              <TrackedLink href={SITE.resume} target="resume" className="btn btn-ghost">
+                Résumé (PDF) <span aria-hidden>↗</span>
+              </TrackedLink>
+            ) : null}
           </div>
         </Reveal>
       </div>
     </section>
-  );
-}
-
-/* --------------------------------- Footer -------------------------------- */
-function Footer() {
-  return (
-    <footer className="footer">
-      <div className="container-x footer-inner">
-        <div>
-          <p className="footer-name">Yovany Luis</p>
-          <p className="footer-meta">
-            AI Product Engineer · {SITE.location} · {SITE.email}
-          </p>
-        </div>
-        <nav className="footer-social" aria-label="Social">
-          <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-          <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          <a href={SOCIAL.x} target="_blank" rel="noopener noreferrer">
-            X
-          </a>
-        </nav>
-        <p className="footer-copy">
-          © {new Date().getFullYear()} Yovany Luis. Built for production —
-          like everything I ship.
-        </p>
-      </div>
-    </footer>
   );
 }

@@ -4,7 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A conversion-focused lead-capture site for Yovany Luis (independent AI engineering consultancy). It is **not** a portfolio — every page decision serves one of two conversions, in priority order: (1) book a fit call, (2) capture an email via the lead-magnet PDF. The original build spec lives in `docs/improvements.md`.
+`apps/web` (yovany.dev) is the personal site of a **senior software engineer** (Yovany Luis, AI agents). Audience: a startup founder/CTO/head of engineering who got a short email from Yovany and opens the site to decide whether to reply. It must read as an engineer's site, never as an agency or consultancy funnel.
+
+**Discretion rule:** Yovany is searching discreetly. No copy may say "available", "for hire", "booking", "clients", "engagements", "services" or "fit call". Copy is first person, concrete, plain; no em dashes in new copy; no marketing adjectives; no invented numbers (only facts Yovany confirmed). Nothing about his current employer beyond what is already on the page.
+
+Home sections: Nav · StatusBar · Hero · Worked at · Proof (#proof) · Selected work (#work) · Experience (#experience) · Testimonials (hidden while empty) · About (#about) · Contact (#contact) · Footer. Case studies take an optional `href` for future `/work/[slug]` pages.
+
+Removed in the 2026-12 repositioning (do not reintroduce): the consultancy funnel (Problem, Services, FAQ, FinalCta), the lead magnet (`LeadForm`, `/api/subscribe`, `public/guide.pdf`, Resend/ConvertKit, `resend`/`zod` deps), `BookCallButton` and the `/call` page (now a permanent redirect to `/#contact`), the Caveat font and `.annotate`, the X link, the outdated résumé PDF.
 
 ## Commands
 
@@ -29,24 +35,21 @@ A Turborepo monorepo with **two Next.js apps** plus shared config:
 
 ## Architecture & conventions
 
-**All copy lives in `apps/web/lib/content.ts`.** Hero, services, case studies, FAQ, CTAs — every string is a typed `const` export there. The page components in `app/page.tsx` are presentational and read from these exports. To change site text, edit `content.ts`, not the components.
+**All copy lives in `apps/web/lib/content.ts`.** Hero, metrics, case studies, experience, about, contact — every string is a typed `const` export there. The page components in `app/page.tsx` are presentational and read from these exports. To change site text, edit `content.ts`, not the components.
 
-**`apps/web/lib/site.ts` is the single source of truth for identity + env-driven config** (URLs, social links, booking URL, lead-magnet path, portrait). Booking/provider values fall back to safe defaults when their env var is unset, and flags like `BOOKING_CONFIGURED` let the UI degrade gracefully (e.g. `/call` shows an email fallback instead of embedding a placeholder that 404s) rather than break.
+**`apps/web/lib/site.ts` is the single source of truth for identity and config** (URL, title/description, email, social links, `INTRO_CALL_URL`, portrait). `SITE.resume` is `string | null`; every résumé link hides itself while it is null.
 
-**Graceful no-op on missing env is the house style for integrations.** `app/api/subscribe/route.ts` (Resend confirmation email + ConvertKit newsletter) and `lib/analytics.ts` (PostHog) all check for their keys and silently no-op (logging to console) when unconfigured, so dev and previews never error. Preserve this pattern when adding integrations — never throw because a key is absent.
+**Graceful no-op on missing env is the house style for integrations.** `lib/analytics.ts` (PostHog) checks for its key and silently no-ops when unconfigured. PostHog runs with autocapture, session recording and surveys off: pageviews plus an explicit `outbound_click` event (`target` property) fired by `app/components/TrackedLink.tsx` on email, intro call, GitHub, LinkedIn, résumé and case links. Never throw because a key is absent.
 
-The subscribe route also uses a hidden `company` honeypot field: a filled honeypot returns a fake success (`ok: true`) and does nothing.
+**Env vars** are declared in `turbo.json`'s `globalEnv` (so the build cache busts on change); `apps/web` only uses `NEXT_PUBLIC_POSTHOG_KEY`/`NEXT_PUBLIC_POSTHOG_HOST` (shared with the Sendero app). Add new vars there too. `.env*` is gitignored.
 
-**Env vars** are declared in `turbo.json`'s `globalEnv` (so the build cache busts on change): `NEXT_PUBLIC_BOOKING_URL`, `NEXT_PUBLIC_LEAD_MAGNET_URL`, `NEXT_PUBLIC_POSTHOG_KEY`/`NEXT_PUBLIC_POSTHOG_HOST` (shared with the Sendero app), `RESEND_API_KEY`, `RESEND_FROM`, `CONVERTKIT_API_KEY`, `CONVERTKIT_FORM_ID`. Add new vars there too. `.env*` is gitignored.
+**Security headers and CSP** are set in `apps/web/next.config.js` `headers()`. The CSP allows self plus the PostHog host (and its assets CDN); adding any third-party script, font or frame means updating it.
 
-**SEO/metadata is centralized in `app/layout.tsx`** (Metadata API, JSON-LD `Person` + `ProfessionalService` graph) driven off `site.ts`. OG image, icons, sitemap, and robots use Next file conventions (`opengraph-image.tsx`, `icon.tsx`, `apple-icon.tsx`, `sitemap.ts`, `robots.ts`) — there are no static equivalents.
+**SEO/metadata is centralized in `app/layout.tsx`** (Metadata API, a single JSON-LD `Person`) driven off `site.ts`. OG image, icons, sitemap, and robots use Next file conventions (`opengraph-image.tsx`, `icon.tsx`, `apple-icon.tsx`, `sitemap.ts`, `robots.ts`) — there are no static equivalents.
 
-Fonts are loaded via `next/font` (Hanken Grotesk, Caveat from Google; Geist Sans/Mono local in `app/fonts/`) and exposed as CSS variables. Styling is Tailwind CSS v4 (PostCSS plugin, single `app/globals.css`).
+Fonts are loaded via `next/font` (Hanken Grotesk from Google; Geist Sans/Mono local in `app/fonts/`) and exposed as CSS variables. Styling is Tailwind CSS v4 (PostCSS plugin, single `app/globals.css`).
 
 ## Retired: `/sistema-de-clientes` (2026-11-14)
 
 The Spanish "Agente de WhatsApp con IA" subtree (`app/sistema-de-clientes/*`, its lead API, `content/sistema-de-clientes/*`, the `SC` config, `sc_*` events and `.sc-*` styles) was removed. The clinic offer now lives on **citania.mx**; `next.config.js` permanently redirects (308) `/sistema-de-clientes` and every sub-path to `https://citania.mx` (query strings pass through). `docs/imper.md`, `docs/clientes.md` and `docs/sistema-de-clientes-plan.md` are kept as historical context only.
 
-## Known issue
-
-`addToNewsletter` in `app/api/subscribe/route.ts` passes tag *names* (`["lead-magnet", source]`) to ConvertKit's subscribe endpoint, which expects tag *IDs* — leads subscribe but are never tagged. Fix deferred.

@@ -21,6 +21,9 @@ export function Analytics() {
         capture_pageview: true,
         capture_pageleave: true,
         person_profiles: "identified_only",
+        autocapture: false,
+        disable_session_recording: true,
+        disable_surveys: true,
       });
       (window as unknown as { posthog: unknown }).posthog = posthog;
     });

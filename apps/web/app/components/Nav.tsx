@@ -1,16 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookCallButton } from "./BookCallButton";
+import { nav } from "../../lib/content";
+import { SITE } from "../../lib/site";
+import { TrackedLink } from "./TrackedLink";
 
-const LINKS = [
-  { href: "#proof", label: "Results" },
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#about", label: "About" },
-];
-
-export function Nav() {
+/** `base` prefixes the in-page anchors, e.g. "/" on pages other than home. */
+export function Nav({ base = "" }: { base?: string }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -23,22 +19,23 @@ export function Nav() {
   return (
     <header className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
       <div className="container-x nav-inner">
-        <a href="#top" className="nav-brand" aria-label="Yovany Luis — home">
+        <a href={`${base}#top`} className="nav-brand" aria-label="Yovany Luis, home">
           <span className="nav-dot" aria-hidden />
           Yovany&nbsp;Luis
         </a>
 
         <nav className="nav-links" aria-label="Primary">
-          {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="nav-link">
+          {nav.map((l) => (
+            <a key={l.href} href={`${base}${l.href}`} className="nav-link">
               {l.label}
             </a>
           ))}
+          {SITE.resume ? (
+            <TrackedLink href={SITE.resume} target="resume" className="nav-link">
+              Résumé <span aria-hidden>↗</span>
+            </TrackedLink>
+          ) : null}
         </nav>
-
-        <div className={`nav-cta ${scrolled ? "nav-cta-show" : ""}`}>
-          <BookCallButton label="Book a call" location="nav" size="sm" />
-        </div>
       </div>
     </header>
   );

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { statusBar } from "../../lib/content";
 
 /**
  * Thin technical status strip with registration-mark corners and a live
- * local clock — the kind of handcrafted detail that reads "real studio,"
- * not "AI template." Clock hydrates client-side to avoid SSR mismatch.
+ * local clock. The clock only appears once it has a real value, so without
+ * JS the line still reads cleanly (no "--:--").
  */
 function useGuadalajaraTime() {
   const [time, setTime] = useState<string | null>(null);
@@ -36,14 +37,15 @@ export function StatusBar() {
           <span className="reg-mark reg-bl" aria-hidden />
           <span className="reg-mark reg-br" aria-hidden />
           <span>
-            Guadalajara, MX{" "}
-            <span className="statusbar-sep">·</span>{" "}
-            {time ?? "--:--"} <span className="statusbar-sep">·</span> works with US teams
+            {statusBar.location} <span className="statusbar-sep">·</span>{" "}
+            {time ? (
+              <>
+                <time>{time}</time> <span className="statusbar-sep">·</span>{" "}
+              </>
+            ) : null}
+            {statusBar.zone}
           </span>
-          <span className="statusbar-avail">
-            <span className="dot" aria-hidden />
-            Available for new work
-          </span>
+          <span className="statusbar-now">{statusBar.now}</span>
         </div>
       </div>
     </div>

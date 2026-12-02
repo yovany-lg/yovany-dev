@@ -1,0 +1,171 @@
+/* Diagram primitives: hairline system-design figures in the site's language. */
+.dg-figure {
+  margin: 0;
+}
+.dg-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+  margin-bottom: 0.9rem;
+}
+.dg-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-hairline);
+  border-radius: 12px;
+  background: var(--color-surface);
+  -webkit-overflow-scrolling: touch;
+}
+.dg-scroll:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.dg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 46rem;
+}
+.dg-caption {
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+  max-width: 46rem;
+}
+.dg-hint {
+  display: none;
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-faint);
+}
+@media (max-width: 46rem) {
+  .dg-hint {
+    display: block;
+  }
+}
+
+.dg-node {
+  fill: var(--color-surface);
+  stroke: var(--color-ink);
+  stroke-width: 1.25;
+}
+.dg-node--ink {
+  fill: var(--color-ink);
+  stroke: var(--color-ink);
+}
+.dg-node--accent {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+}
+.dg-node--ghost {
+  fill: var(--color-base);
+  stroke: var(--color-hairline-strong);
+  stroke-dasharray: 4 3;
+}
+.dg-node-title {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--color-ink);
+  letter-spacing: -0.005em;
+}
+.dg-node-title--ink {
+  fill: #fff;
+}
+.dg-node-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--color-ink-faint);
+}
+.dg-node-sub--ink {
+  fill: rgba(255, 255, 255, 0.7);
+}
+.dg-zone {
+  fill: var(--color-base);
+  stroke: var(--color-hairline-strong);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.dg-zone-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: var(--color-ink-faint);
+}
+.dg-edge {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.25;
+}
+.dg-edge--dashed {
+  stroke-dasharray: 5 4;
+}
+.dg-edge--accent {
+  stroke: var(--color-accent);
+}
+.dg-edge--faint {
+  stroke: var(--color-hairline-strong);
+}
+.dg-head {
+  fill: var(--color-ink);
+}
+.dg-head--accent {
+  fill: var(--color-accent);
+}
+.dg-head--faint {
+  fill: var(--color-hairline-strong);
+}
+.dg-edge-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  fill: var(--color-ink-muted);
+}
+.dg-edge-label-bg {
+  fill: var(--color-surface);
+}
+.dg-edge-label-bg--zone {
+  fill: var(--color-base);
+}
+.dg-badge {
+  fill: var(--color-accent);
+}
+.dg-badge-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  fill: #fff;
+}
+.dg-note {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  fill: var(--color-ink-faint);
+}
+.dg-lifeline {
+  stroke: var(--color-hairline-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.dg-seq-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  fill: var(--color-ink);
+}
+.dg-seq-note {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  fill: var(--color-ink-faint);
+}
+.dg-seq-band {
+  fill: var(--color-surface-2);
+}
